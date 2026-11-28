@@ -1,78 +1,96 @@
+
 ---
 import "../styles/workshop.css";
 import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import { Image } from "astro:assets";
-import type { ImageMetadata } from "astro";
 import schematikLogo from "../assets/sponsors/schematik.png";
 import qualcommLogo from "../assets/sponsors/qualcomm.png";
 
-const title = "Sponsors — Her AI Studio";
-const description = "Her AI Studio is made possible by sponsors who believe in equitable access to AI education for women.";
+const title = "Support Her AI Studio";
+const description =
+  "Help Her AI Studio put hands-on AI engineering education and hardware kits into the hands of college women.";
 
-const JOIN_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd85ZFRjybbvWUcs2lV5106vJvtM-BLR6b9A6xZiRNw5C2Wyg/viewform";
+const GIVEBUTTER_URL =
+  "https://givebutter.com/individual-contribution-form-p4egad";
 
-const tierColors = ["blue", "pink", "lime", "orange", "blue"];
+const PROSPECTUS_URL = "/prospectus.pdf";
+const JOIN_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSd85ZFRjybbvWUcs2lV5106vJvtM-BLR6b9A6xZiRNw5C2Wyg/viewform";
 
-const tiers = [
+const individualGifts = [
   {
-    id: "founding",
-    label: "Founding Partner",
-    description: "Founding Partners make the entire program possible. Their investment funds cohorts, curriculum, and the infrastructure needed to reach students who would otherwise be left out.",
-    perks: ["Named cohort sponsorship", "Logo on all program materials", "Founding Partner badge on site", "Direct impact reporting", "Featured in all press releases"],
-    cta: "Become a Founding Partner",
-    sponsors: [],
+    amount: "$25",
+    label: "Community Builder",
+    description: "Help make hands-on AI learning accessible.",
   },
   {
-    id: "program",
-    label: "Program Sponsor",
-    description: "Program Sponsors fund specific tracks: a cohort, a discover lab, or a showcase event. Your support is tied directly to a student outcome.",
-    perks: ["Logo on program page", "Sponsor card in student workbooks", "Quarterly impact updates", "Social recognition"],
-    cta: "Sponsor a Program",
-    sponsors: [],
+    amount: "$50",
+    label: "Build Supporter",
+    description: "Support the tools and materials students need to experiment.",
   },
   {
-    id: "hardware",
-    label: "Hardware Sponsor",
-    description: "Hardware is the biggest barrier for students in our program. Hardware Sponsors donate kits or funds to put real devices in students' hands.",
-    perks: ["Logo in hardware kit inserts", "Recognition at showcase events", "Sponsor spotlight post", "Annual impact report"],
-    cta: "Donate Hardware or Kits",
-    sponsors: [{
-      name: "QualComm",
-      description: "QualComm is a leading technology company that provides innovative solutions for the connected world. They have donated a set of Arduino Uno Q boards for our members.",
-      url: "https://qualcomm.com",
-      logo: qualcommLogo,
-    }],
+    amount: "$100",
+    label: "Hardware Access Supporter",
+    description: "Help put real technology into students' hands.",
   },
   {
-    id: "software",
-    label: "Software Sponsor",
-    description: "Software Sponsors provide tools, platforms, and subscriptions that power what students build. From AI APIs to design tools, these contributions make the curriculum possible.",
-    perks: ["Logo on curriculum pages", "Tool spotlight in student onboarding", "Recognition on website", "Social media mention"],
-    cta: "Donate Software Access",
-    sponsors: [
-      {
-        name: "Schematik",
-        description: "Schematik is an AI-powered IDE built to make hardware prototyping accessible to everyone. Whether you're wiring up an Arduino, programming an ESP32, or building your first Pico project, Schematik's AI assistant guides you from idea to working circuit, no deep electronics expertise required. It's exactly the kind of tool that puts hardware creation in reach of students who have never held a soldering iron.",
-        url: "https://schematik.io",
-        logo: schematikLogo,
-      },
-    ],
+    amount: "$250",
+    label: "Student Kit Sponsor",
+    description: "Sponsor a student's kit, onboarding, and support.",
+  },
+];
+
+const sponsorships = [
+  {
+    amount: "$250",
+    name: "Student Sponsor",
+    description: "Support one student's kit, onboarding, and learning experience.",
   },
   {
-    id: "community",
-    label: "Community Supporter",
-    description: "Community Supporters contribute in-kind services, expertise, or smaller funding that adds up. Every contribution counts toward a student's journey.",
-    perks: ["Name listed on site", "Our gratitude, always"],
-    cta: "Become a Supporter",
-    sponsors: ["Olivia Borchers", "Jen Looper", "Dana Czinsky", "Kara Silverman"],
+    amount: "$500",
+    name: "Duo Sponsor",
+    description: "Help two students get hands-on with AI hardware.",
   },
+  {
+    amount: "$1,000",
+    name: "Workshop Sponsor",
+    description: "Support a workshop and the students taking part.",
+  },
+  {
+    amount: "$5,000",
+    name: "Chapter Sponsor",
+    description: "Help equip a campus chapter with 25 student kits.",
+  },
+];
+
+const organizationalSupporters = [
+  {
+    name: "Qualcomm",
+    description:
+      "Qualcomm has contributed Arduino Uno Q boards to support hands-on AI engineering education.",
+    url: "https://www.qualcomm.com",
+    logo: qualcommLogo,
+  },
+  {
+    name: "Schematik",
+    description:
+      "Schematik is an AI-powered hardware prototyping environment that helps make electronics and embedded development more approachable.",
+    url: "https://schematik.io",
+    logo: schematikLogo,
+  },
+];
+
+const communitySupporters = [
+  "Olivia Borchers",
+  "Jen Looper",
+  "Dana Czinsky",
+  "Kara Silverman",
 ];
 ---
 
 <Layout {title} {description}>
-
   <Nav currentPath="/sponsors" />
 
   <main id="main-content" class="ws">
@@ -80,101 +98,214 @@ const tiers = [
     <!-- Hero -->
     <section class="ws-section sponsors-hero-section" aria-labelledby="sponsors-heading">
       <div class="ws-shell">
-        <p class="ws-eyebrow ws-eyebrow ws-eyebrow--blue">// Make it possible</p>
-        <h1 id="sponsors-heading" class="ws-h2">Sponsors power the next generation.</h1>
+        <p class="ws-eyebrow ws-eyebrow--blue">// Make it possible</p>
+        <h1 id="sponsors-heading" class="ws-h2">
+          Help women build AI.
+        </h1>
         <p class="ws-body ws-body--wide">
-          Her AI Studio is free for every student. That means we depend entirely on sponsors who share our belief that women deserve equal access to AI education. Every dollar goes directly to students and their instructors.
+          Her AI Studio gives college women the opportunity to experiment,
+          build, and learn with real AI technology. We provide free,
+          hands-on education and hardware kits so more women can become
+          the people who build AI.
         </p>
-        <a href="/prospectus.pdf" target="_blank" rel="noopener" class="ws-text-link">
-          Download the sponsorship prospectus →
-        </a>
+        <p class="ws-body ws-body--wide">
+          Your contribution helps put tools, knowledge, and opportunity
+          into students' hands.
+        </p>
+
+        <div class="sponsors-hero-actions">
+          <a
+            href={GIVEBUTTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sponsors-button"
+          >
+            Make a contribution →
+          </a>
+          <a href={PROSPECTUS_URL} target="_blank" rel="noopener" class="ws-text-link">
+            View sponsorship prospectus →
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- Tiers -->
-    <section class="ws-section" aria-labelledby="tiers-heading">
+    <!-- Individual giving -->
+    <section class="ws-section" aria-labelledby="giving-heading">
       <div class="ws-shell">
-        <p class="ws-eyebrow ws-eyebrow--blue">// Sponsorship tiers</p>
-        <h2 id="tiers-heading" class="ws-h2">Five ways to help build this.</h2>
+        <p class="ws-eyebrow ws-eyebrow--pink">// Every contribution matters</p>
+        <h2 id="giving-heading" class="ws-h2">
+          Be part of what we're building.
+        </h2>
+        <p class="ws-body ws-body--wide">
+          You don't have to sponsor an entire kit to make a difference.
+          Every gift helps us make hands-on AI engineering education
+          more accessible.
+        </p>
 
-        <ul class="sponsors-tier-list" role="list">
-          {tiers.map((tier, i) => (
-            <li class="sponsors-tier">
-              <span class:list={["ws-tag", `ws-tag--${tierColors[i]}`]}>{tier.label}</span>
-              <p class="ws-body ws-body--wide">{tier.description}</p>
-
-              <ul class="sponsors-perks">
-                {tier.perks.map((perk) => (
-                  <li class="ws-body">{perk}</li>
-                ))}
-              </ul>
-
-              {tier.sponsors.length > 0 && (
-                <div class="sponsors-current">
-                  <p class="sponsors-current-label">Current sponsors</p>
-                  {tier.sponsors.map((s) => {
-                    const sponsor: { name: string; url?: string; logo?: ImageMetadata; description?: string } =
-                      typeof s === "string" ? { name: s } : s;
-                    return (
-                      <div class="sponsors-sponsor-card">
-                        <div class="sponsors-sponsor-top">
-                          {sponsor.logo && (
-                            <div class="sponsors-logo-frame">
-                              <Image
-                                src={sponsor.logo}
-                                alt={sponsor.name}
-                                loading="lazy"
-                                decoding="async"
-                                class="sponsors-sponsor-logo"
-                              />
-                            </div>
-                          )}
-                          <div class="sponsors-sponsor-meta">
-                            <p class="sponsors-sponsor-name">{sponsor.name}</p>
-                            {sponsor.url && (
-                              <a href={sponsor.url} target="_blank" rel="noopener" class="ws-text-link">
-                                Visit site →
-                              </a>
-                            )}
-                          </div>
-                        </div>
-                        {sponsor.description && (
-                          <p class="ws-body">{sponsor.description}</p>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-              )}
-
-              <a href={JOIN_FORM_URL} target="_blank" rel="noopener" class="ws-text-link sponsors-tier-cta">{tier.cta} →</a>
+        <ul class="sponsors-gift-grid" role="list">
+          {individualGifts.map((gift) => (
+            <li class="sponsors-gift-card">
+              <p class="sponsors-gift-amount">{gift.amount}</p>
+              <h3 class="sponsors-gift-name">{gift.label}</h3>
+              <p class="ws-body">{gift.description}</p>
             </li>
           ))}
         </ul>
+
+        <div class="sponsors-giving-note">
+          <p class="ws-body">
+            Every amount is welcome. Make a one-time contribution or
+            become a recurring supporter.
+          </p>
+          <a
+            href={GIVEBUTTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="ws-text-link"
+          >
+            Donate through Givebutter →
+          </a>
+        </div>
       </div>
     </section>
 
-    <!-- CTA -->
+    <!-- Kit sponsorship -->
+    <section class="ws-section" aria-labelledby="kit-heading">
+      <div class="ws-shell">
+        <p class="ws-eyebrow ws-eyebrow--blue">// Put hardware in their hands</p>
+        <h2 id="kit-heading" class="ws-h2">
+          Sponsor a student or a campus chapter.
+        </h2>
+        <p class="ws-body ws-body--wide">
+          The best way to learn engineering is to build something yourself.
+          Our cyberdeck kits give students the hardware and tools to
+          experiment with AI, electronics, and code.
+        </p>
+
+        <ul class="sponsors-kit-grid" role="list">
+          {sponsorships.map((sponsorship) => (
+            <li class="sponsors-kit-card">
+              <p class="sponsors-kit-amount">{sponsorship.amount}</p>
+              <h3 class="sponsors-kit-name">{sponsorship.name}</h3>
+              <p class="ws-body">{sponsorship.description}</p>
+            </li>
+          ))}
+        </ul>
+
+        <div class="sponsors-kit-actions">
+          <a
+            href={PROSPECTUS_URL}
+            target="_blank"
+            rel="noopener"
+            class="ws-text-link"
+          >
+            Explore sponsorship details in our prospectus →
+          </a>
+          <a
+            href={JOIN_FORM_URL}
+            target="_blank"
+            rel="noopener"
+            class="ws-text-link"
+          >
+            Ask about a larger sponsorship →
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supporters -->
+    <section class="ws-section sponsors-recognition-section" aria-labelledby="supporters-heading">
+      <div class="ws-shell">
+        <p class="ws-eyebrow ws-eyebrow--pink">// Built by community</p>
+        <h2 id="supporters-heading" class="ws-h2">
+          We don't build this alone.
+        </h2>
+        <p class="ws-body ws-body--wide">
+          Her AI Studio is made possible by people and organizations
+          who believe women should have the opportunity to shape the
+          future of AI. We're grateful for every contribution.
+        </p>
+
+        <div class="sponsors-recognition-group">
+          <h3 class="sponsors-recognition-heading">
+            Organizational supporters
+          </h3>
+
+          <ul class="sponsors-organizations" role="list">
+            {organizationalSupporters.map((sponsor) => (
+              <li class="sponsors-organization">
+                <a
+                  href={sponsor.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="sponsors-organization-logo"
+                  aria-label={`Visit ${sponsor.name}`}
+                >
+                  <Image
+                    src={sponsor.logo}
+                    alt={`${sponsor.name} logo`}
+                    loading="lazy"
+                    decoding="async"
+                    class="sponsors-sponsor-logo"
+                  />
+                </a>
+                <div>
+                  <h4 class="sponsors-organization-name">
+                    {sponsor.name}
+                  </h4>
+                  <p class="ws-body">{sponsor.description}</p>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div class="sponsors-recognition-group">
+          <h3 class="sponsors-recognition-heading">
+            Community supporters
+          </h3>
+          <ul class="sponsors-community-list" role="list">
+            {communitySupporters.map((supporter) => (
+              <li>{supporter}</li>
+            ))}
+          </ul>
+        </div>
+
+        <p class="sponsors-thank-you">
+          To everyone who has donated, shared our work, volunteered,
+          or encouraged us along the way: thank you.
+        </p>
+      </div>
+    </section>
+
+    <!-- Final CTA -->
     <section class="ws-section sponsors-final-section" aria-labelledby="ready-heading">
       <div class="ws-shell ws-shell--narrow">
-        <p class="ws-eyebrow ws-eyebrow--pink">// Ready to sponsor?</p>
-        <h2 id="ready-heading" class="ws-h2">Let's put it to work.</h2>
+        <p class="ws-eyebrow ws-eyebrow--blue">// Build with us</p>
+        <h2 id="ready-heading" class="ws-h2">
+          The next generation of AI builders starts here.
+        </h2>
         <p class="ws-body ws-body--wide">
-          Download the full prospectus or join the interest list and we'll be in touch with details on how your sponsorship directly funds student outcomes.
+          Help us put real tools in the hands of women who are ready
+          to experiment, question, and create.
         </p>
+
         <div class="sponsors-cta-actions">
-          <div class="ws-primary-cta">
-            <div class="join-popup">
-              <a href="/prospectus.pdf" target="_blank" rel="noopener" class="join-popup-btn">
-                <span>View prospectus</span>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                  <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-                </svg>
-              </a>
-            </div>
-          </div>
-          <a href={JOIN_FORM_URL} target="_blank" rel="noopener" class="ws-text-link">
-            Join interest list →
+          <a
+            href={GIVEBUTTER_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            class="sponsors-button"
+          >
+            Make a contribution →
+          </a>
+          <a
+            href={PROSPECTUS_URL}
+            target="_blank"
+            rel="noopener"
+            class="ws-text-link"
+          >
+            Read the prospectus →
           </a>
         </div>
       </div>
@@ -189,104 +320,142 @@ const tiers = [
     padding-top: 4rem;
   }
 
-  .sponsors-hero-section .ws-text-link {
-    display: inline-block;
-    margin-top: 1.5rem;
-  }
-
-  /* ── Tiers ────────────────────────────────────────────── */
-  .sponsors-tier-list {
-    list-style: none;
-    margin: 2.5rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2rem;
-  }
-
-  .sponsors-tier {
-    min-width: 0;
-    padding: 1.75rem;
-    border: 1.5px solid var(--ws-ink);
-  }
-
-  .sponsors-tier .ws-body--wide {
-    margin-top: 0.85rem;
-  }
-
-  .sponsors-perks {
-    list-style: none;
-    margin: 1.25rem 0 0;
-    padding: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-
-  .sponsors-perks li {
-    position: relative;
-    padding-left: 1.1rem;
-  }
-
-  .sponsors-perks li::before {
-    content: "+";
-    position: absolute;
-    left: 0;
-    color: var(--ws-electric);
-    font-weight: 700;
-  }
-
-  .sponsors-current {
-    margin-top: 1.5rem;
-  }
-
-  .sponsors-current-label {
-    font-family: var(--ws-font-mono);
-    font-size: 0.7rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.14em;
-    color: var(--ws-ink-muted);
-    margin: 0 0 0.75rem;
-  }
-
-  .sponsors-sponsor-card {
-    border: 1px solid var(--ws-border);
-    padding: 1.25rem;
-    max-width: 48rem;
-  }
-
-  .sponsors-sponsor-top {
+  .sponsors-hero-actions {
     display: flex;
     align-items: center;
-    gap: 1.25rem;
+    gap: 1.5rem;
     flex-wrap: wrap;
-    margin-bottom: 0.85rem;
+    margin-top: 2rem;
   }
 
-  .sponsors-logo-frame {
+  .sponsors-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    background: var(--ws-paper);
+    padding: 0.9rem 1.35rem;
+    background: var(--ws-electric);
+    color: var(--ws-paper);
     border: 1.5px solid var(--ws-ink);
-    border-radius: var(--ws-radius);
     box-shadow: var(--ws-shadow-sticker);
+    font-family: var(--ws-font-body);
+    font-weight: 700;
+    text-decoration: none;
     transition: transform 0.15s ease, box-shadow 0.15s ease;
   }
 
-  .sponsors-sponsor-card:nth-of-type(odd) .sponsors-logo-frame {
-    transform: rotate(-1.5deg);
-  }
-
-  .sponsors-sponsor-card:nth-of-type(even) .sponsors-logo-frame {
-    transform: rotate(1.5deg);
-  }
-
-  .sponsors-logo-frame:hover {
-    transform: translate(-2px, -2px) rotate(0deg);
+  .sponsors-button:hover {
+    transform: translate(-2px, -2px);
     box-shadow: 4px 5px 0 var(--ws-ink);
+  }
+
+  .sponsors-gift-grid,
+  .sponsors-kit-grid {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .sponsors-gift-card,
+  .sponsors-kit-card {
+    min-width: 0;
+    padding: 1.5rem;
+    border: 1.5px solid var(--ws-ink);
+    background: var(--ws-paper);
+  }
+
+  .sponsors-gift-card:nth-child(2),
+  .sponsors-kit-card:nth-child(2) {
+    background: var(--ws-pink);
+  }
+
+  .sponsors-gift-card:nth-child(3),
+  .sponsors-kit-card:nth-child(3) {
+    background: var(--ws-lime);
+  }
+
+  .sponsors-gift-card:nth-child(4),
+  .sponsors-kit-card:nth-child(4) {
+    background: var(--ws-blue);
+  }
+
+  .sponsors-gift-amount,
+  .sponsors-kit-amount {
+    font-family: var(--ws-font-mono);
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--ws-ink);
+    margin: 0 0 0.75rem;
+  }
+
+  .sponsors-gift-name,
+  .sponsors-kit-name {
+    font-family: var(--ws-font-body);
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--ws-ink);
+    margin: 0 0 0.5rem;
+  }
+
+  .sponsors-giving-note {
+    margin-top: 1.75rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--ws-border);
+  }
+
+  .sponsors-giving-note .ws-text-link {
+    display: inline-block;
+    margin-top: 0.5rem;
+  }
+
+  .sponsors-kit-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem 2rem;
+    margin-top: 1.75rem;
+  }
+
+  .sponsors-recognition-section {
+    border-top: 1.5px solid var(--ws-ink);
+  }
+
+  .sponsors-recognition-group {
+    margin-top: 2.5rem;
+  }
+
+  .sponsors-recognition-heading {
+    font-family: var(--ws-font-mono);
+    font-size: 0.8rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--ws-ink-muted);
+    margin: 0 0 1rem;
+  }
+
+  .sponsors-organizations {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .sponsors-organization {
+    min-width: 0;
+    padding: 1.25rem;
+    border: 1px solid var(--ws-border);
+  }
+
+  .sponsors-organization-logo {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    min-height: 3.5rem;
+    margin-bottom: 0.75rem;
   }
 
   .sponsors-sponsor-logo {
@@ -297,27 +466,40 @@ const tiers = [
     display: block;
   }
 
-  .sponsors-sponsor-meta {
-    display: flex;
-    flex-direction: column;
-    gap: 0.3rem;
-    min-width: 0;
-  }
-
-  .sponsors-sponsor-name {
+  .sponsors-organization-name {
     font-family: var(--ws-font-body);
-    font-weight: 700;
     font-size: 1.05rem;
+    font-weight: 700;
     color: var(--ws-ink);
+    margin: 0 0 0.5rem;
+  }
+
+  .sponsors-community-list {
+    list-style: none;
     margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
   }
 
-  .sponsors-tier-cta {
-    display: inline-block;
-    margin-top: 1.5rem;
+  .sponsors-community-list li {
+    padding: 0.6rem 0.9rem;
+    border: 1px solid var(--ws-ink);
+    font-family: var(--ws-font-body);
+    font-weight: 600;
+    background: var(--ws-paper);
   }
 
-  /* ── CTA ──────────────────────────────────────────────── */
+  .sponsors-thank-you {
+    margin-top: 2rem;
+    font-family: var(--ws-font-body);
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: var(--ws-ink);
+    max-width: 42rem;
+  }
+
   .sponsors-final-section {
     border-bottom: none;
   }
@@ -325,8 +507,22 @@ const tiers = [
   .sponsors-cta-actions {
     display: flex;
     align-items: center;
-    gap: 1.75rem;
+    gap: 1.5rem;
     flex-wrap: wrap;
     margin-top: 2rem;
+  }
+
+  @media (max-width: 640px) {
+    .sponsors-gift-grid,
+    .sponsors-kit-grid,
+    .sponsors-organizations {
+      grid-template-columns: 1fr;
+    }
+
+    .sponsors-hero-actions,
+    .sponsors-cta-actions {
+      align-items: flex-start;
+      flex-direction: column;
+    }
   }
 </style>
