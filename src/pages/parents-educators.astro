@@ -4,47 +4,47 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 
-const title = "Parents & Educators — Her AI Studio";
+const title = "Educators & Families — Her AI Studio";
 const description =
-  "A free, inclusive, mentor-led program where women learn to create with AI. What parents and educators can expect, and how to get involved.";
+  "A free, inclusive, mentor-led program where university women build their own AI device. What educators and families can expect, and how to get involved.";
 
 const JOIN_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSd85ZFRjybbvWUcs2lV5106vJvtM-BLR6b9A6xZiRNw5C2Wyg/viewform";
 
-const parentCards = [
+const studentCards = [
   {
     title: "Real making, not screen time",
-    body: "Every session is hands-on. Students build chatbots, generate art and music, and progress to their own pocket-sized AI device, a cyberdeck they design and program themselves.",
+    body: "Every in-person session is hands-on. Students work with browser-based tools, then wire up their own AI Kit and build a pocket-sized AI device, a cyberdeck they design and program themselves.",
   },
   {
     title: "A crew, not a lecture",
-    body: "Learning happens in small groups with mentors and peers who look like her. Curiosity is the only prerequisite; there's no way to fall behind.",
+    body: "Workshops run on campus or through a city chapter, in small groups with student mentors and peers. Curiosity is the only prerequisite; there's no way to fall behind.",
   },
   {
     title: "Warm-ups, not hurdles",
-    body: "We start wherever each student is. Three weeks take her from first questions to a finished project she can show off, and be genuinely proud of, at our studio showcase.",
+    body: "We start wherever each student is. Three weeks take her from first questions to a finished project she can show off, and be genuinely proud of, at our studio showcase. Anyone can also work through the curriculum online on their own.",
   },
   {
     title: "Completely free",
-    body: "Her AI Studio is a nonprofit. Joining the program costs nothing, and we work to keep barriers low so any curious young person can take part.",
+    body: "Her AI Studio is a nonprofit. The program and curriculum are free, and kits used in a workshop are provided at no cost. Kits bought on your own through our shop are sold at cost.",
   },
 ];
 
 const educatorCards = [
   {
     title: "Share the opportunity",
-    body: "A simple announcement to students and families can be the nudge that gets a curious girl to join the interest list. Flyers, newsletters, and class chats all make a real difference.",
+    body: "A simple announcement can be the nudge that gets a curious student to join the interest list. Department newsletters, club chats, and class announcements all make a real difference.",
   },
   {
     title: "Invite us to visit",
-    body: "We'd love to bring a studio session or a guest talk to your class or club, a low-stakes way for students to try AI before committing to a full cohort.",
+    body: "We'd love to bring a guest talk or a chapter workshop to your class, club, or department, a low-stakes way for students to try AI hardware before committing to the full three weeks.",
   },
   {
     title: "Connect us to students",
-    body: "Know a student who'd thrive here? Reach out to our team. We'll make sure she and her family get a warm, personal invitation and any support they need to participate.",
+    body: "Know a student who'd thrive here? Reach out to our team. We'll make sure she gets a warm, personal invitation and any support she needs to participate.",
   },
   {
     title: "DIY",
-    body: "We are working to open a shop where you can purchase our kits at cost. Use them with our curriculum to run your own studio sessions, or just let students explore on their own.",
+    body: "We are working to open a shop where you can purchase our kits at cost. Use them with our open curriculum to run your own sessions, or let students explore on their own.",
   },
 ];
 
@@ -72,29 +72,29 @@ const safetyCards = [
     <!-- Hero -->
     <section class="ws-section pe-hero-section" aria-labelledby="pe-heading">
       <div class="ws-shell">
-        <p class="ws-eyebrow ws-eyebrow--blue">// Parents &amp; educators</p>
-        <h1 id="pe-heading" class="ws-h2">Help her feel she belongs here.</h1>
+        <p class="ws-eyebrow ws-eyebrow--blue">// Educators &amp; families</p>
+        <h1 id="pe-heading" class="ws-h2">Help her see herself as an AI builder.</h1>
         <p class="ws-body ws-body--wide">
-          Her AI Studio is a free, cohort-based program where women learn to create with AI using their own AI device, alongside peers and mentors who cheer them on. No experience required, and no pressure to be a "tech" kid. Here's what you can expect when a young person joins, and how you can support the journey.
+          Her AI Studio is a free program for university-aged women who want to build AI, not just use it. In-person workshops run on campus or through a city chapter, and the curriculum is open to anyone online. No experience required. Here's what students can expect, and how you can support them.
         </p>
         <ul class="pe-badges" aria-label="Program facts">
-          <li class="ws-tag ws-tag--blue">Free for families</li>
+          <li class="ws-tag ws-tag--blue">Free for students</li>
           <li class="ws-tag ws-tag--lime">No experience needed</li>
           <li class="ws-tag ws-tag--orange">Mentor-led &amp; inclusive</li>
         </ul>
       </div>
     </section>
 
-    <!-- For parents -->
+    <!-- For students -->
     <section class="ws-section" aria-labelledby="parents-heading">
       <div class="ws-shell">
-        <p class="ws-eyebrow ws-eyebrow--blue">// For parents &amp; guardians</p>
-        <h2 id="parents-heading" class="ws-h2">What to expect at the studio</h2>
+        <p class="ws-eyebrow ws-eyebrow--blue">// What to expect</p>
+        <h2 id="parents-heading" class="ws-h2">What happens at a workshop</h2>
         <p class="ws-body ws-body--wide">
-          Many parents aren't sure what "learning AI" actually looks like. Here's the honest picture: what your teenager will do, and how we keep it safe and supportive.
+          Not sure what "learning AI" actually looks like? Here's the honest picture of what a student will do, and how we keep it safe and supportive.
         </p>
         <div class="pe-card-grid">
-          {parentCards.map((card) => (
+          {studentCards.map((card) => (
             <article class="pe-card">
               <h3 class="ws-principle-title">{card.title}</h3>
               <p class="ws-body">{card.body}</p>
@@ -108,9 +108,9 @@ const safetyCards = [
     <section class="ws-section" aria-labelledby="educators-heading">
       <div class="ws-shell">
         <p class="ws-eyebrow ws-eyebrow--orange">// For educators</p>
-        <h2 id="educators-heading" class="ws-h2">Bring the studio to your classroom</h2>
+        <h2 id="educators-heading" class="ws-h2">Bring the studio to your campus</h2>
         <p class="ws-body ws-body--wide">
-          Teachers and administrators are some of the strongest champions for our students. Here are the concrete ways you can help women get through the door.
+          Faculty and campus staff are some of the strongest champions for our students. Here are the concrete ways you can help women get through the door.
         </p>
         <div class="pe-card-grid pe-card-grid--4">
           {educatorCards.map((card) => (
@@ -141,7 +141,7 @@ const safetyCards = [
           <article class="pe-card">
             <h3 class="ws-principle-title">Transparency</h3>
             <p class="ws-body">
-              We're open about how AI is used in our program. Families can always ask questions and expect straight, honest answers. Read our full <a href="/ai-policy">AI policy</a> any time.
+              We're open about how AI is used in our program. Students and their families can always ask questions and expect straight, honest answers. Read our full <a href="/ai-policy">AI policy</a> any time.
             </p>
           </article>
         </div>
@@ -154,11 +154,11 @@ const safetyCards = [
         <p class="ws-eyebrow ws-eyebrow--blue">// Get involved</p>
         <h2 id="involved-heading" class="ws-h2">Let's make room for her.</h2>
         <p class="ws-body ws-body--wide">
-          Whether you're a parent, guardian, or educator, the first step is the same: join the interest list. You'll hear about the next cohort, how to apply, and the small ways you can help, with no obligation and no cost.
+          Whether you're a student, educator, or family member, the first step is the same: join the interest list. You'll hear about the next workshop and chapter openings, how to apply, and the small ways you can help, with no obligation and no cost.
         </p>
         <ul class="pe-cta-bullets">
           <li class="ws-body">Completely free to stay in the loop</li>
-          <li class="ws-body">Be first to know when the cohort opens</li>
+          <li class="ws-body">Be first to know when a workshop or chapter opens</li>
           <li class="ws-body">Questions welcome anytime</li>
         </ul>
         <div class="pe-cta-actions">

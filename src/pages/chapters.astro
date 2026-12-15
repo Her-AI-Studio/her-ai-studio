@@ -1,0 +1,144 @@
+---
+import "../styles/workshop.css";
+import Layout from "../layouts/Layout.astro";
+import Nav from "../components/Nav.astro";
+import Footer from "../components/Footer.astro";
+import { Image } from "astro:assets";
+import linhLe from "../assets/chapters/linh-le.png";
+import tienLe from "../assets/chapters/tien-le.png";
+import tiffanyLin from "../assets/chapters/tiffany-lin.jpeg";
+
+const title = "Chapters — Her AI Studio";
+const description = "Meet the student leaders running Her AI Studio chapters on campuses and into cities near you.";
+const JOIN_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSd85ZFRjybbvWUcs2lV5106vJvtM-BLR6b9A6xZiRNw5C2Wyg/viewform";
+
+const teamImageWidths = [320, 480, 640, 800];
+const teamImageSizes = "(max-width: 700px) min(540px, 90vw), (max-width: 900px) 45vw, 30vw";
+const tagColors = ["blue", "pink", "orange"];
+
+const leaders = [
+  {
+    name: "Linh Le",
+    role: "Boston Chapter Lead",
+    bio: "Linh is an undergraduate computer science student with a background in full-stack web development and interests in cybersecurity, artificial intelligence, and digital ethics. She is an active advocate for greater representation and accessibility in technology, serving on the Youth Board and as Boston Chapter Lead for Her AI Studio. Linh also contributes to software development initiatives for nonprofit organizations, hosts community events, and is passionate about making technology more human-centered and secure.",
+    image: linhLe,
+    imageAlt: "Linh Le smiling slightly in a studio portrait, wearing clear-framed glasses and a white collared shirt against a gray backdrop.",
+  },
+  {
+    name: "Tien Le",
+    role: "Duke University Chapter Lead",
+    bio: "Tien is a Data Science master's student at Duke University with a background in data journalism at NPR and Business Insider. Driven by curiosity and a love of learning, she's interested in building AI systems that make information more accessible and useful to people. She's excited to create a community where women can explore AI, share ideas, and learn alongside one another.",
+    image: tienLe,
+    imageAlt: "Tien Le smiling warmly in a studio portrait, wearing a cream cardigan against a dark gray backdrop.",
+  },
+  {
+    name: "Tiffany Lin",
+    role: "Wellesley College Chapter Lead",
+    bio: "Tiffany is a senior at Wellesley College studying Data Science and Philosophy. She is interested in Data Analytics, Product Management, and making hardware and AI more accessible for everyone.",
+    image: tiffanyLin,
+    imageAlt: "Tiffany Lin standing with arms crossed in a sunlit hallway, wearing a black and white striped sweater.",
+  },
+];
+---
+
+<Layout {title} {description}>
+
+  <Nav currentPath="/chapters" />
+
+  <main id="main-content" class="ws">
+
+    <!-- Chapter leaders -->
+    <section class="ws-section chapters-hero-section" aria-labelledby="chapters-heading">
+      <div class="ws-shell">
+        <p class="ws-eyebrow ws-eyebrow--blue">// Chapters</p>
+        <h1 id="chapters-heading" class="ws-h2">Meet our chapter leaders.</h1>
+        <p class="ws-body ws-body--wide">
+          Chapters bring Her AI Studio to campuses and to cities near you. Our student leaders host workshops,
+          share hardware kits, and build a community of women who build AI using accessible tools.
+        </p>
+        <ul class="chapters-grid" role="list">
+          {leaders.map((member, i) => (
+            <li class="chapters-card">
+              <div class:list={["ws-photo", i % 2 === 0 ? "ws-photo--tilt-left" : "ws-photo--tilt-right"]}>
+                <div class="ws-photo-frame">
+                  <Image
+                    src={member.image}
+                    alt={member.imageAlt}
+                    widths={teamImageWidths}
+                    sizes={teamImageSizes}
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <span class:list={["ws-tag", `ws-tag--${tagColors[i % tagColors.length]}`]}>{member.role}</span>
+              <h2 class="ws-principle-title">{member.name}</h2>
+              {member.bio && <p class="ws-body">{member.bio}</p>}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <!-- Start a chapter -->
+    <section class="ws-section chapters-final-section" aria-labelledby="start-chapter-heading">
+      <div class="ws-shell ws-shell--narrow">
+        <p class="ws-eyebrow ws-eyebrow--pink">// Lead one</p>
+        <h2 id="start-chapter-heading" class="ws-h2">Want to start a chapter?</h2>
+        <p class="ws-body ws-body--wide">
+          Tell us you'd like to be considered as a chapter leader and we'll be in touch.
+        </p>
+        <a href={JOIN_FORM_URL} target="_blank" rel="noopener" class="ws-text-link">
+          Join the interest list →
+        </a>
+      </div>
+    </section>
+
+    <Footer currentPath="/chapters" />
+  </main>
+</Layout>
+
+<style>
+  .chapters-hero-section {
+    padding-top: 4rem;
+  }
+
+  .chapters-grid {
+    list-style: none;
+    margin: 2.5rem 0 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+  }
+
+  .chapters-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .chapters-card .ws-photo {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+
+  .chapters-final-section {
+    border-bottom: none;
+  }
+
+  @media (max-width: 900px) {
+    .chapters-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 700px) {
+    .chapters-grid {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

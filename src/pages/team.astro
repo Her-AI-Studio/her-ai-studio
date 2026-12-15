@@ -4,18 +4,19 @@ import Layout from "../layouts/Layout.astro";
 import Nav from "../components/Nav.astro";
 import Footer from "../components/Footer.astro";
 import { Image } from "astro:assets";
-import jen from "../assets/jen.webp";
-import laylah from "../assets/laylah.jpg"
-import jess from "../assets/jess.jpg"
-import ifeoma from "../assets/ifeoma.jpg"
-import tom from "../assets/tom.jpg"
-import zhaopeng from "../assets/zhaopeng.jpg"
-import francesca from "../assets/francesca.jpg"
-import jim from "../assets/jim.jpg"
+import jen from "../assets/lt/jen.webp";
+import laylah from "../assets/lt/laylah.jpg"
+import jess from "../assets/lt/jess.jpg"
+import ifeoma from "../assets/lt/ifeoma.jpg"
+import tom from "../assets/board/tom.jpg"
+import scott from "../assets/board/scott.jpg"
+import zhaopeng from "../assets/board/zhaopeng.jpg"
+import francesca from "../assets/board/francesca.jpg"
+import jim from "../assets/board/jim.jpg"
 import circuitHeart from "../assets/circuit-heart.svg?raw";
-import ishita from "../assets/ishita.jpg";
-import linh from "../assets/linh.jpg";
-import olivia from "../assets/olivia.jpg";
+import ishita from "../assets/youth-board/ishita.jpg";
+import linh from "../assets/youth-board/linh.jpg";
+import olivia from "../assets/youth-board/olivia.jpg";
 
 const title = "Our Team — Her AI Studio";
 const description = "Meet the people building Her AI Studio, a free creative AI program for women.";
@@ -28,7 +29,7 @@ const team = [
   {
     name: "Jen Looper",
     role: "Founder & Director",
-    bio: "Developer advocate, educator, and community builder passionate about closing the gender gap in AI and tech, Jen is the Director of Developer Relations at Cloudinary, and previously led educational and student programs at Microsoft and AWS. She also founded Vue Vixens, later branded as Front-End Foxes, educating thousands of women from 2018-2023. An educator technologist, Jen is passionate about building communities that are equitable, educational, and fun!",
+    bio: "Developer advocate, educator, and community builder passionate about closing the gender gap in AI and tech, Jen is the Director of Education at Cloudinary, and previously led educational and student programs at Microsoft and AWS. She also founded Vue Vixens, later branded as Front-End Foxes, educating thousands of women from 2018-2023. An educator technologist, Jen is passionate about building communities that are equitable, educational, and fun!",
     image: jen,
     imageAlt: "Jen Looper smiling outdoors on a wooden bench, wearing a cream blazer over a blue top, with trees in the background.",
     web: "https://jenlooper.com"
@@ -70,6 +71,13 @@ const board = [
     bio: "Jim is a Developer Experience Engineer, global conference speaker, meetup and community organizer, and author of books on mobile development and IoT. He's currently a Microsoft MVP for AI and Developer Tools.",
     image: jim,
     imageAlt: "Jim Bennett in a close-up portrait lit in blue and orange against a dark background.",
+  },
+  {
+    name: "Scott Hanselman",
+    role: "VP, Member of Technical Staff: Microsoft",
+    bio: "Scott Hanselman is a programmer, teacher, speaker, large systems architect, podcaster, author, and a specialist in user interface design, human-computer interaction, scalability, and “i18n”/globalization. His interests include social networking for disease management, linguistics, mobile web, Africa and developing nations.",
+    image: scott,
+    imageAlt: "Scott Hanselman smiling and looking off to the side against a bright blue backdrop, wearing a purple #include <everyone> t-shirt.",
   },
   {
     name: "Zhaopeng Ji",
@@ -168,7 +176,7 @@ const youthboard = [
                     src={member.image}
                     alt={member.imageAlt}
                     widths={[240, 320, 480]}
-                    sizes="(max-width: 560px) 90vw, (max-width: 860px) 45vw, 23vw"
+                    sizes="(max-width: 560px) 90vw, (max-width: 860px) 45vw, (max-width: 1100px) 30vw, 18vw"
                     loading="lazy"
                     decoding="async"
                   />
@@ -264,9 +272,15 @@ const youthboard = [
     margin: 2.5rem 0 0;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 2.5rem 2rem;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2.5rem 1.5rem;
     align-items: start;
+  }
+
+  @media (max-width: 1100px) {
+    .board-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
   }
 
   .board-card {
